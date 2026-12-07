@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getProjects, getPublications, getNews } from '@/lib/content';
 import { PublicationCard, NewsCard, Symbol } from '@/components/Cards';
 import NewsletterForm from '@/components/NewsletterForm';
+import { SocialCards } from '@/components/Social';
 
 const pillars: [string, string][] = [
   ['A', 'Automatic exchange of information'],
@@ -97,6 +98,17 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <section className="section social-section" aria-labelledby="follow-heading">
+        <div className="container stack" style={{ gap: 28 }}>
+          <div className="stack" style={{ gap: 10, maxWidth: 760 }}>
+            <p className="eyebrow">Follow us</p>
+            <h2 id="follow-heading">Join the conversation on financial transparency</h2>
+            <p className="lead">Research, statements and events from the coalition and its members, as they happen.</p>
+          </div>
+          <SocialCards />
+        </div>
+      </section>
 
       <section className="newsletter">
         <div className="container newsletter-inner">

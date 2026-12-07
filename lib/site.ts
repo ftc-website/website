@@ -14,6 +14,15 @@ export const site = {
   cfAnalyticsToken: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? 'a995503bf65543399c0cccd8675c3a35',
 };
 
+// Social media accounts. Shown in the top bar, on the home page and in the footer.
+export type SocialNetwork = 'linkedin' | 'x' | 'bluesky' | 'youtube';
+export const socials: { id: SocialNetwork; label: string; handle: string; href: string }[] = [
+  { id: 'linkedin', label: 'LinkedIn', handle: 'Financial Transparency Coalition', href: 'https://www.linkedin.com/company/financial-transparency-coalition/' },
+  { id: 'x', label: 'X (Twitter)', handle: '@FinTrCo', href: 'https://x.com/FinTrCo' },
+  { id: 'bluesky', label: 'Bluesky', handle: '@fintrco.bsky.social', href: 'https://bsky.app/profile/fintrco.bsky.social' },
+  { id: 'youtube', label: 'YouTube', handle: '@FinTrCo', href: 'https://www.youtube.com/@FinTrCo' },
+];
+
 export type NavLink = { label: string; href: string; desc?: string };
 export type NavMenu = { id: string; label: string; intro: string; links: NavLink[] };
 

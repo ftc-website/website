@@ -7,7 +7,7 @@ import '@fontsource/archivo/800.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { site } from '@/lib/site';
+import { site, socials } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,6 +27,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        {/* Tells search engines which social accounts belong to the FTC. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: site.name,
+              url: site.url,
+              logo: `${site.url}/icon-512.png`,
+              email: site.contactEmail,
+              sameAs: socials.map((s) => s.href),
+            }),
+          }}
+        />
         {/* Cloudflare Web Analytics: cookie-free visit counts. Active only when the token is set. */}
         {site.cfAnalyticsToken && (
           <script

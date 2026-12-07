@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { site } from '@/lib/site';
+import { site, socials } from '@/lib/site';
+import { SocialIcon } from '@/components/Social';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -28,6 +29,15 @@ export default function Footer() {
               <strong>Contact</strong>
               <Link href="/contact/">Contact us</Link>
               <Link href="/about/brand/">Brand and media kit</Link>
+            </div>
+            <div>
+              <strong>Follow us</strong>
+              {socials.map((s) => (
+                <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="footer-social">
+                  <SocialIcon id={s.id} size={16} />
+                  {s.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>

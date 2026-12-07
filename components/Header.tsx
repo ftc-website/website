@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { mainMenu } from '@/lib/site';
+import { SocialLinks } from '@/components/Social';
 
 // Main navigation: each menu opens a panel on hover (desktop), on click/tap,
 // and with the keyboard (Enter/Space to open, Escape to close).
@@ -30,6 +31,12 @@ export default function Header() {
 
   return (
     <header className="site-header" ref={headerRef} onMouseLeave={() => canHover() && setOpen(null)}>
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <span className="topbar-label">Follow the coalition</span>
+          <SocialLinks tone="dark" size={16} />
+        </div>
+      </div>
       <div className="container header-bar">
         <Link href="/" className="brand" aria-label="Financial Transparency Coalition, home">
           <img src="/brand/ftc-logo-horizontal-color.svg" alt="Financial Transparency Coalition" width={150} height={52} />

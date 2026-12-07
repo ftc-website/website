@@ -193,3 +193,33 @@ p { margin: 0; }
 .team-photo-empty { display: flex; align-items: center; justify-content: center; background: var(--mist); color: var(--navy); font-family: var(--font-display, Archivo), sans-serif; font-weight: 800; font-size: 40px; }
 .team-name { font-weight: 700; color: var(--navy); font-size: 18px; }
 .team-role { color: var(--slate, #4a5875); font-size: 15px; }
+
+/* Social media */
+.social-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.social-links a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; transition: background 0.15s, color 0.15s; }
+.social-light a { color: var(--navy); background: var(--mist); }
+.social-light a:hover { background: var(--blue); color: var(--white); }
+.social-dark a { color: var(--white); background: rgba(255,255,255,0.1); }
+.social-dark a:hover { background: var(--amber); color: var(--navy); }
+
+.topbar { background: var(--navy); color: #d7e6ee; }
+.topbar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 6px; padding-bottom: 6px; }
+.topbar-label { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+.topbar .social-links { gap: 4px; }
+.topbar .social-links a { width: 30px; height: 30px; background: transparent; }
+.topbar .social-links a:hover { background: var(--amber); }
+@media (max-width: 520px) { .topbar-label { display: none; } .topbar-inner { justify-content: center; } }
+
+.social-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.social-card { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; color: var(--navy); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.social-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(38, 56, 102, 0.08); }
+.social-card-icon { flex: 0 0 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--white); }
+.social-card:nth-child(2) .social-card-icon { background: var(--blue); }
+.social-card:nth-child(3) .social-card-icon { background: var(--blue-dark); }
+.social-card:nth-child(4) .social-card-icon { background: var(--sky); color: var(--navy); }
+.social-card strong { font-size: 18px; }
+.social-card-handle { font-size: 14px; color: var(--ink-soft); line-height: 1.35; overflow-wrap: anywhere; }
+.social-card-cta { margin-left: auto; flex: 0 0 18px; color: var(--blue-dark); }
+.social-card:hover .social-card-cta { color: var(--navy); }
+
+.footer-social { display: inline-flex; align-items: center; gap: 8px; }
