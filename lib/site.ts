@@ -58,7 +58,6 @@ export const mainMenu: NavMenu[] = [
     links: [
       { label: 'Publications', href: '/publications/', desc: 'Reports, studies and policy briefs' },
       { label: 'Briefings and submissions', href: '/publications/?type=briefing', desc: 'Positions to international processes' },
-      { label: 'Newsletter', href: '/newsletter/', desc: 'Subscribe and read past editions' },
     ],
   },
 ];

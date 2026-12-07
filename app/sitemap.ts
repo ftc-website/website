@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (p: string) => `${site.url}${p}`;
   const fixed = [
     '/', '/about/', '/about/strategy/', '/about/members/', '/about/secretariat/', '/about/brand/',
-    '/our-work/', '/publications/', '/news/', '/events/', '/newsletter/', '/contact/', '/privacy/',
+    '/our-work/', '/publications/', '/news/', '/events/', '/contact/', '/privacy/',
   ].map((p) => ({ url: url(p) }));
   const projects = getProjects().map((p) => ({ url: url(`/our-work/${p.slug}/`) }));
   const pubs = getPublications().map((p) => ({ url: url(`/publications/${p.slug}/`), lastModified: p.date }));

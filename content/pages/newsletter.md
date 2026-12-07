@@ -3,8 +3,4 @@ title: Newsletter
 summary: New research, events and advocacy updates from across the coalition.
 ---
 
-[Formulario de suscripción conectado a Brevo: se activa cuando esté configurada la cuenta.]
-
-## Past editions
-
-[Archivo de ediciones anteriores.]
+The FTC newsletter is coming soon. In the meantime, write to [info@financialtransparency.org](mailto:info@financialtransparency.org) to be added to our mailing list.

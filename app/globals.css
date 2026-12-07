@@ -184,3 +184,12 @@ p { margin: 0; }
 .pub-thumb { flex: 0 0 84px; width: 84px; height: 112px; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--mist); }
 .pub-thumb-empty { display: block; background: var(--mist); }
 @media (max-width: 640px) { .pub-thumb { display: none; } }
+
+/* Secretariat team */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px; margin-top: 24px; }
+.team-member { display: flex; flex-direction: column; gap: 4px; }
+.team-member p { margin: 0; }
+.team-photo { width: 100%; max-width: 220px; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 12px; }
+.team-photo-empty { display: flex; align-items: center; justify-content: center; background: var(--mist); color: var(--navy); font-family: var(--font-display, Archivo), sans-serif; font-weight: 800; font-size: 40px; }
+.team-name { font-weight: 700; color: var(--navy); font-size: 18px; }
+.team-role { color: var(--slate, #4a5875); font-size: 15px; }

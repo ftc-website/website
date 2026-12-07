@@ -20,4 +20,15 @@ Since 2025 the FTC has been building a board of global scientific advisors drawn
 
 The Secretariat is hosted by LATINDADD in Peru and led by the Executive Director, Matti Kohonen.
 
-[Equipo de la Secretaría: a confirmar.]
+<div class="team-grid">
+  <div class="team-member">
+    <img src="/files/team/matti-kohonen.jpg" alt="Matti Kohonen" class="team-photo">
+    <p class="team-name">Matti Kohonen</p>
+    <p class="team-role">Executive Director</p>
+  </div>
+  <div class="team-member">
+    <div class="team-photo team-photo-empty" aria-hidden="true">PR</div>
+    <p class="team-name">Paola Ruiz Villalba</p>
+    <p class="team-role">Finance Coordinator</p>
+  </div>
+</div>

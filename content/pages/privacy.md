@@ -3,7 +3,7 @@ title: Privacy policy
 summary: How the Financial Transparency Coalition handles personal data on this website and in its newsletter.
 ---
 
-*Draft for approval by the FTC Secretariat · Last updated: [date of approval]*
+*Last updated: 7 December 2026*
 
 The Financial Transparency Coalition (FTC) believes in transparency, including about how we use your data. We collect as little personal data as possible, we never sell it, and we do not use advertising or tracking cookies.
 
@@ -17,7 +17,7 @@ The data controller is the Financial Transparency Coalition, International Secre
 
 **Visit statistics.** We count visits with Cloudflare Web Analytics, which does not use cookies, does not fingerprint visitors and does not store IP addresses. It records the page visited, the referring site, the type of browser and device, the country and page loading times, only in aggregate. We use these figures to understand which content is useful and to improve the site.
 
-**Server logs.** Like any website, our hosting provider ([hosting provider, e.g. Hostinger]) temporarily records technical data such as IP addresses to keep the site secure and working. These logs are deleted automatically after [retention period].
+**Server logs.** Like any website, our hosting provider (Hostinger) temporarily records technical data such as IP addresses to keep the site secure and working. These logs are kept only for a limited period and then deleted automatically.
 
 **Fonts.** The typefaces are served from our own website, not from third parties.
 
@@ -41,7 +41,7 @@ We do not sell, rent or share your personal data with anyone, except the service
 
 ## Your rights
 
-You can ask to access, correct or delete your personal data, to object to its use, or to withdraw your consent at any time, by writing to [info@financialtransparency.org](mailto:info@financialtransparency.org). We will reply within [30] days. You also have the right to complain to your data protection authority; in Peru, the Autoridad Nacional de Protección de Datos Personales.
+You can ask to access, correct or delete your personal data, to object to its use, or to withdraw your consent at any time, by writing to [info@financialtransparency.org](mailto:info@financialtransparency.org). We will reply within 30 days. You also have the right to complain to your data protection authority; in Peru, the Autoridad Nacional de Protección de Datos Personales.
 
 ## Links to other websites
 
