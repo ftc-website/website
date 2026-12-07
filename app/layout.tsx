@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Cloudflare Web Analytics: cookie-free visit counts. Active only when the token is set. */}
         {site.cfAnalyticsToken && (
           <script
-            defer
+            type="module"
             src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon={JSON.stringify({ token: site.cfAnalyticsToken })}
           />
