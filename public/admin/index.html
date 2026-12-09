@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Content panel · Financial Transparency Coalition</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <img src="/brand/ftc-logo-horizontal-color.svg" alt="Financial Transparency Coalition" class="login-logo">
+      <h1>Content panel</h1>
+      <p class="muted">Add and update publications, news and events on financialtransparency.org.</p>
+      <label>Your name
+        <input name="name" autocomplete="name" required maxlength="60" placeholder="Recorded with each change">
+      </label>
+      <label>Panel password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand" target="_blank" rel="noopener">
+          <img src="/brand/ftc-logo-horizontal-negativo.svg" alt="FTC">
+        </a>
+        <span class="topbar-title">Content panel</span>
+        <span class="spacer"></span>
+        <span id="deploy-status" class="deploy" aria-live="polite"></span>
+        <span class="who" id="who"></span>
+        <button class="btn ghost-light small" id="logout">Sign out</button>
+      </div>
+    </header>
+
+    <!-- List view -->
+    <section id="list-view" class="wrap">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-type="publications" class="tab">Publications</button>
+        <button role="tab" data-type="news" class="tab">News</button>
+        <button role="tab" data-type="events" class="tab">Events</button>
+      </nav>
+      <div class="list-tools">
+        <input type="search" id="filter" placeholder="Search by title…" aria-label="Search by title">
+        <label class="check"><input type="checkbox" id="show-archive"> Show items from the old website</label>
+        <span class="spacer"></span>
+        <button class="btn primary" id="new-item">+ New</button>
+      </div>
+      <div id="list" class="list"><p class="muted">Loading…</p></div>
+    </section>
+
+    <!-- Editor view -->
+    <section id="edit-view" class="wrap" hidden>
+      <div class="edit-head">
+        <button class="btn ghost" id="back">← Back to list</button>
+        <h1 id="edit-title">New item</h1>
+        <span id="edit-state" class="badge"></span>
+      </div>
+      <form id="edit-form" class="card form" novalidate>
+        <div id="fields"></div>
+
+        <fieldset class="body-field">
+          <legend>Text of the page</legend>
+          <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+            <button type="button" data-md="h2" title="Heading">H2</button>
+            <button type="button" data-md="h3" title="Subheading">H3</button>
+            <button type="button" data-md="bold" title="Bold"><b>B</b></button>
+            <button type="button" data-md="italic" title="Italic"><i>I</i></button>
+            <button type="button" data-md="link" title="Link">Link</button>
+            <button type="button" data-md="ul" title="Bulleted list">• List</button>
+            <button type="button" data-md="quote" title="Quote">“ Quote</button>
+            <button type="button" data-md="file" title="Insert an image or a file">Image / file…</button>
+            <span class="spacer"></span>
+            <button type="button" id="toggle-preview" class="toggle">Preview</button>
+          </div>
+          <textarea id="body" rows="18" spellcheck="true"></textarea>
+          <div id="preview" class="preview prose" hidden></div>
+          <p class="hint">Write normally. Empty line = new paragraph. Use the buttons for headings, bold, links and lists.</p>
+          <input type="file" id="body-file" hidden>
+        </fieldset>
+
+        <p class="error" id="edit-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn danger ghost" id="delete">Delete</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="save-draft">Save as draft (hidden)</button>
+          <button type="submit" class="btn primary" id="save">Save and publish</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="js-yaml.min.js"></script>
+  <script src="marked.min.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

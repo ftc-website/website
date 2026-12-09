@@ -56,8 +56,10 @@ export const mainMenu: NavMenu[] = [
     label: 'Resources',
     intro: 'Reports, briefings and materials to use in research and advocacy.',
     links: [
-      { label: 'Publications', href: '/publications/', desc: 'Reports, studies and policy briefs' },
-      { label: 'Briefings and submissions', href: '/publications/?type=briefing', desc: 'Positions to international processes' },
+      { label: 'Reports', href: '/publications/?type=report', desc: 'Research and studies by the coalition and its members' },
+      { label: 'Briefings', href: '/publications/?type=briefing', desc: 'Short analyses and policy briefs' },
+      { label: 'Submissions and letters', href: '/publications/?type=submission', desc: 'Positions to international processes' },
+      { label: 'All publications', href: '/publications/', desc: 'Search and filter the full library' },
     ],
   },
 ];

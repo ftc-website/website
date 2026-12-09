@@ -74,7 +74,13 @@ The main menu and its submenus are in `lib/site.ts`.
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics site token; enables cookie-free visit statistics |
 | `NEXT_PUBLIC_BREVO_FORM_URL` | Action URL of the Brevo sign-up form; enables the newsletter form |
 
+## Content panel
+
+Members add and edit publications, news and events at `/admin/` with a shared password; each save is a commit to `main`. Set-up and operation: [docs/content-panel.md](docs/content-panel.md).
+
 ## Publishing
+
+- **Automatic (Hostinger):** `.github/workflows/deploy.yml` builds and publishes on every push to `main`. See docs/content-panel.md, step 5.
 
 - **Vercel:** import the GitHub repository; framework Next.js, no other settings needed. Every push publishes a new version.
 - **Hostinger or another host:** run `npm run build` and upload the contents of `out/` to `public_html/`.

@@ -1,0 +1,71 @@
+# Builds the static site and publishes it to Hostinger on every change to main
+# (including changes saved from the content panel at /admin/).
+# Set-up: docs/content-panel.md
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One publish at a time; a newer change waits for the running one.
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_PREVIEW: ${{ vars.NEXT_PUBLIC_PREVIEW }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CF_ANALYTICS_TOKEN }}
+          NEXT_PUBLIC_BREVO_FORM_URL: ${{ vars.NEXT_PUBLIC_BREVO_FORM_URL }}
+
+      - name: Check the build
+        run: |
+          test -f out/index.html
+          test -f out/.htaccess
+          test -f out/admin/api.php
+
+      - name: Publish to Hostinger (rsync over SSH)
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          USER: ${{ secrets.HOSTINGER_USER }}
+          TARGET: ${{ secrets.HOSTINGER_PATH }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$TARGET" ]; then
+            echo "::warning::Hostinger secrets are not set: the site was built but not published."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${PORT:-65002}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # --checksum: compare by content, so unchanged files (the 400+ MB of
+          # old WordPress uploads) are never sent again.
+          # --delete removes pages that no longer exist, but never the
+          # host's own files listed in --exclude.
+          rsync -rlz --checksum --delete --omit-dir-times \
+            --exclude='.well-known/' --exclude='cgi-bin/' --exclude='.user.ini' \
+            --exclude='google*.html' --exclude='.htpasswd' \
+            -e "ssh -i ~/.ssh/deploy_key -p ${PORT:-65002}" \
+            out/ "$USER@$HOST:${TARGET%/}/"

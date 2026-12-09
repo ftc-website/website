@@ -1,0 +1,15 @@
+# FTC content panel
+# Keep the panel out of search engines and caches.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-store"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "same-origin"
+</IfModule>
+DirectoryIndex index.html
+Options -Indexes
+
+# Only the page, its scripts and the API may be requested.
+<FilesMatch "^(?!(index\.html|api\.php|panel\.js|panel\.css|js-yaml\.min\.js|marked\.min\.js)$).+$">
+  Require all denied
+</FilesMatch>
