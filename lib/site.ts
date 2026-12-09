@@ -11,7 +11,7 @@ export const site = {
   isPreview: process.env.NEXT_PUBLIC_PREVIEW !== 'false',
   contactEmail: 'info@financialtransparency.org',
   // Cloudflare Web Analytics site token (NEXT_PUBLIC_CF_ANALYTICS_TOKEN). Empty: no analytics script.
-  cfAnalyticsToken: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? 'a995503bf65543399c0cccd8675c3a35',
+  cfAnalyticsToken: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN || 'a995503bf65543399c0cccd8675c3a35',
 };
 
 export type NavLink = { label: string; href: string; desc?: string };
