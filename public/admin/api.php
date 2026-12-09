@@ -12,6 +12,24 @@
 
 declare(strict_types=1);
 
+// Turn PHP errors into readable JSON answers instead of a bare HTTP 500.
+ini_set('display_errors', '0');
+set_exception_handler(function (Throwable $e) {
+    http_response_code(500);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => false, 'error' => 'Server error: ' . $e->getMessage()]);
+});
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+        }
+        echo json_encode(['ok' => false, 'error' => 'Server error: ' . $e['message'] . ' (line ' . $e['line'] . ')']);
+    }
+});
+
 // ---------------------------------------------------------------------------
 // Configuration
 // ---------------------------------------------------------------------------
@@ -313,7 +331,7 @@ function commit_files(array $cfg, array $files, string $message): string
 function safe_filename(string $name): string
 {
     $name = strtolower(trim($name));
-    $name = preg_replace('/[^a-z0-9._-]+/', '-', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name) ?: $name);
+    $name = preg_replace('/[^a-z0-9._-]+/', '-', (function_exists('iconv') ? (@iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name) ?: $name) : $name));
     $name = trim(preg_replace('/-+/', '-', $name), '-.');
     return $name !== '' ? substr($name, 0, 120) : 'file';
 }
@@ -359,7 +377,8 @@ switch ($action) {
         }
         $in = json_decode((string) file_get_contents('php://input'), true) ?: [];
         $pw = (string) ($in['password'] ?? '');
-        $name = trim(mb_substr(strip_tags((string) ($in['name'] ?? '')), 0, 60));
+        $rawName = strip_tags((string) ($in['name'] ?? ''));
+        $name = trim(function_exists('mb_substr') ? mb_substr($rawName, 0, 60) : substr($rawName, 0, 60));
         if ($name === '') {
             fail(400, 'Please write your name: it is recorded with each change.');
         }
