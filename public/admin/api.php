@@ -12,6 +12,17 @@
 
 declare(strict_types=1);
 
+// Polyfills for hosts still on PHP 7.x.
+if (!function_exists('str_starts_with')) {
+    function str_starts_with(string $h, string $n): bool { return $n === '' || strncmp($h, $n, strlen($n)) === 0; }
+}
+if (!function_exists('str_ends_with')) {
+    function str_ends_with(string $h, string $n): bool { return $n === '' || substr($h, -strlen($n)) === $n; }
+}
+if (!function_exists('str_contains')) {
+    function str_contains(string $h, string $n): bool { return $n === '' || strpos($h, $n) !== false; }
+}
+
 // Turn PHP errors into readable JSON answers instead of a bare HTTP 500.
 ini_set('display_errors', '0');
 set_exception_handler(function (Throwable $e) {
@@ -63,7 +74,7 @@ const TYPES = ['publications', 'news', 'events'];
 // Helpers
 // ---------------------------------------------------------------------------
 
-function respond(array $data, int $code = 200): never
+function respond(array $data, int $code = 200): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
@@ -72,7 +83,7 @@ function respond(array $data, int $code = 200): never
     exit;
 }
 
-function fail(int $code, string $message): never
+function fail(int $code, string $message): void
 {
     respond(['ok' => false, 'error' => $message], $code);
 }
