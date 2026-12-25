@@ -38,7 +38,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      {news.length > 0 && (
+        <section className="section">
+          <div className="container stack" style={{ gap: 28 }}>
+            <div className="row-between">
+              <h2>News</h2>
+              <Link href="/news/" style={{ fontWeight: 700 }}>All news</Link>
+            </div>
+            <div className="grid">{news.map((n) => <NewsCard key={n.slug} n={n} />)}</div>
+          </div>
+        </section>
+      )}
+
+      <section className="section section-tint">
         <div className="container stack" style={{ gap: 28 }}>
           <div className="row-between">
             <h2>Latest publications</h2>
@@ -50,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-tint">
+      <section className="section">
         <div className="container stack" style={{ gap: 28 }}>
           <div className="stack" style={{ gap: 10, maxWidth: 760 }}>
             <p className="eyebrow">Global Charter on Financial Transparency</p>
@@ -68,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-tint">
         <div className="container stack" style={{ gap: 28 }}>
           <div className="stack" style={{ gap: 10 }}>
             <p className="eyebrow">Our work</p>
@@ -85,18 +97,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {news.length > 0 && (
-        <section className="section section-tint">
-          <div className="container stack" style={{ gap: 28 }}>
-            <div className="row-between">
-              <h2>News</h2>
-              <Link href="/news/" style={{ fontWeight: 700 }}>All news</Link>
-            </div>
-            <div className="grid">{news.map((n) => <NewsCard key={n.slug} n={n} />)}</div>
-          </div>
-        </section>
-      )}
 
       <section className="newsletter">
         <div className="container newsletter-inner">
