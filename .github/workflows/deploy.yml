@@ -58,13 +58,31 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${PORT:-65002}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Hostinger sometimes does not answer in time: try up to 5 times,
+          # waiting a little longer after each failure.
+          retry() {
+            local n
+            for n in 1 2 3 4 5; do
+              if "$@"; then return 0; fi
+              if [ "$n" -lt 5 ]; then
+                echo "Attempt $n of 5 failed; trying again in $((n * 15)) s."
+                sleep $((n * 15))
+              fi
+            done
+            echo "::error::Could not publish to Hostinger after 5 attempts."
+            return 1
+          }
+          scan_host() {
+            ssh-keyscan -T 20 -p "${PORT:-65002}" "$HOST" > ~/.ssh/scan 2>/dev/null || true
+            [ -s ~/.ssh/scan ] && cat ~/.ssh/scan >> ~/.ssh/known_hosts
+          }
+          retry scan_host
           # --checksum: compare by content, so unchanged files (the 400+ MB of
           # old WordPress uploads) are never sent again.
           # --delete removes pages that no longer exist, but never the
           # host's own files listed in --exclude.
-          rsync -rlz --checksum --delete --omit-dir-times \
+          retry rsync -rlz --checksum --delete --omit-dir-times \
             --exclude='.well-known/' --exclude='cgi-bin/' --exclude='.user.ini' \
             --exclude='google*.html' --exclude='.htpasswd' \
-            -e "ssh -i ~/.ssh/deploy_key -p ${PORT:-65002}" \
+            -e "ssh -i ~/.ssh/deploy_key -p ${PORT:-65002} -o ConnectTimeout=30 -o ServerAliveInterval=15" \
             out/ "$USER@$HOST:${TARGET%/}/"
