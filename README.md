@@ -61,9 +61,33 @@ Any content file can carry `legacyUrl: "/old/address/"`. Before each build, `scr
 
 Files from the old site keep their original address under `public/wp-content/uploads/YYYY/MM/`, so existing links to PDFs keep working.
 
+## Languages
+
+The site is in English (at the root: `/about/`, `/news/`…) and Spanish (under `/es/`: `/es/about/`, `/es/news/`…).
+French is planned; the structure is ready for it.
+
+- **Interface texts** (menu, footer, buttons, filters, labels) for every language are in `lib/i18n.ts`.
+- **Translated content** lives in a folder named after the language inside each content folder,
+  with the same file name as the original:
+
+  | Original | Spanish translation |
+  |---|---|
+  | `content/pages/about.md` | `content/pages/es/about.md` |
+  | `content/projects/global-charter.md` | `content/projects/es/global-charter.md` |
+  | `content/news/<name>.md` | `content/news/es/<name>.md` |
+  | `content/publications/<name>.md` | `content/publications/es/<name>.md` |
+
+  A translation's header only needs what changes (`title`, `summary`…); date, type, files and the rest come from the original.
+  Its body replaces the original body. Links inside a Spanish text should point to Spanish pages (`/es/…`).
+- **Anything not translated** is shown in its original language on the Spanish site, with a short note.
+- A news item or publication written in Spanish (`lang: es` in its header) appears as Spanish on both sites.
+- Search engines get the links between language versions (hreflang) and a sitemap with every language.
+
+To add French: add `'fr'` to `locales` in `lib/i18n.ts` (and remove it from `plannedLocales`), add its interface texts there, and translate content into `content/<type>/fr/`.
+
 ## Menu
 
-The main menu and its submenus are in `lib/site.ts`.
+The main menu and its submenus are in `lib/i18n.ts`, in every language.
 
 ## Settings (environment variables)
 

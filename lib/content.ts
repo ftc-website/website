@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { defaultLang, formatDate as fmt, type Lang } from './i18n';
 
 const root = path.join(process.cwd(), 'content');
 
@@ -35,6 +36,8 @@ export type Entry = {
   html: string;
   draft?: boolean;
   dateLabel?: string; // overrides the shown date (e.g. while it is unknown)
+  lang?: string; // language of the shown text (default en)
+  translatedFrom?: string; // set when the text comes from a translation in content/<type>/<lang>/
 };
 
 export type Publication = Entry & {
@@ -61,6 +64,37 @@ export const newsKinds: Record<string, string> = {
 };
 export type Event = Entry & { start: string; end?: string; place?: string; link?: string; archive?: boolean };
 
+function parse(file: string) {
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  return { data, html: marked.parse(content, { async: false }) as string };
+}
+
+/**
+ * Translation of an entry, if content/<dir>/<lang>/<slug>.md exists.
+ * Its front matter only needs what changes (title, summary, dateLabel…); the body replaces the original.
+ */
+function translation(dir: string, slug: string, lang: Lang) {
+  if (lang === defaultLang) return null;
+  const file = path.join(root, dir, lang, `${slug}.md`);
+  return fs.existsSync(file) ? parse(file) : null;
+}
+
+function localize<T extends Entry>(dir: string, items: T[], lang: Lang): T[] {
+  if (lang === defaultLang) return items;
+  return items.map((e) => {
+    const tr = translation(dir, e.slug, lang);
+    if (!tr) return e;
+    const { date: _d, slug: _s, ...over } = tr.data as Record<string, unknown>;
+    return { ...e, ...over, html: tr.html.trim() ? tr.html : e.html, lang, translatedFrom: e.lang ?? defaultLang } as T;
+  });
+}
+
+/** Languages in which an entry has its own text (its original language plus any translation). */
+export function entryLanguages(dir: string, e: Entry, available: Lang[]): Lang[] {
+  const original = (e.translatedFrom ?? e.lang ?? defaultLang) as Lang;
+  return available.filter((l) => l === original || fs.existsSync(path.join(root, dir, l, `${e.slug}.md`)));
+}
+
 function readDir<T extends Entry>(dir: string): T[] {
   const full = path.join(root, dir);
   if (!fs.existsSync(full)) return [];
@@ -82,10 +116,10 @@ function readDir<T extends Entry>(dir: string): T[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
-export const getPublications = () => readDir<Publication>('publications');
-export const getNews = () => readDir<News>('news');
-export const getEvents = () =>
-  readDir<Event>('events').map((e) => ({
+export const getPublications = (lang: Lang = defaultLang) => localize('publications', readDir<Publication>('publications'), lang);
+export const getNews = (lang: Lang = defaultLang) => localize('news', readDir<News>('news'), lang);
+export const getEvents = (lang: Lang = defaultLang) =>
+  localize('events', readDir<Event>('events'), lang).map((e) => ({
     ...e,
     start: (e.start as unknown) instanceof Date ? (e.start as unknown as Date).toISOString().slice(0, 10) : String(e.start ?? e.date),
     end: (e.end as unknown) instanceof Date ? (e.end as unknown as Date).toISOString().slice(0, 10) : e.end ? String(e.end) : undefined,
@@ -101,34 +135,30 @@ export type Project = {
   html: string;
 };
 
-export function getProjects(): Project[] {
+export function getProjects(lang: Lang = defaultLang): Project[] {
   const dir = path.join(root, 'projects');
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
     .map((f) => {
-      const { data, content } = matter(fs.readFileSync(path.join(dir, f), 'utf8'));
-      return { ...(data as Omit<Project, 'slug' | 'html'>), slug: f.replace(/\.md$/, ''), html: marked.parse(content, { async: false }) as string };
+      const slug = f.replace(/\.md$/, '');
+      const { data, html } = parse(path.join(dir, f));
+      const tr = translation('projects', slug, lang);
+      const { order: _o, ...over } = (tr?.data ?? {}) as Record<string, unknown>;
+      return { ...(data as Omit<Project, 'slug' | 'html'>), ...over, slug, html: tr?.html.trim() ? tr.html : html } as Project;
     })
     .sort((a, b) => a.order - b.order);
 }
 
-export function getPage(name: string) {
-  const file = path.join(root, 'pages', `${name}.md`);
-  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
-  return { ...(data as { title: string; summary?: string }), html: marked.parse(content, { async: false }) as string };
+/** A page from content/pages/<name>.md, or its translation in content/pages/<lang>/<name>.md. */
+export function getPage(name: string, lang: Lang = defaultLang) {
+  const translated = path.join(root, 'pages', lang, `${name}.md`);
+  const file = lang !== defaultLang && fs.existsSync(translated) ? translated : path.join(root, 'pages', `${name}.md`);
+  const { data, html } = parse(file);
+  return { ...(data as { title: string; summary?: string }), html };
 }
 
-export function formatDate(iso: string, monthOnly = false) {
-  if (!iso) return '';
-  const d = new Date(iso + 'T12:00:00Z');
-  return d.toLocaleDateString('en-GB', {
-    ...(monthOnly ? {} : { day: 'numeric' as const }),
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
+export const formatDate = (iso: string, monthOnly = false, lang: Lang = defaultLang) => fmt(iso, lang, monthOnly);
 
-export const shownDate = (e: { date: string; dateLabel?: string }, monthOnly = false) =>
-  e.dateLabel || formatDate(e.date, monthOnly);
+export const shownDate = (e: { date: string; dateLabel?: string }, monthOnly = false, lang: Lang = defaultLang) =>
+  e.dateLabel || fmt(e.date, lang, monthOnly);

@@ -193,3 +193,6 @@ p { margin: 0; }
 .team-photo-empty { display: flex; align-items: center; justify-content: center; background: var(--mist); color: var(--navy); font-family: var(--font-display, Archivo), sans-serif; font-weight: 800; font-size: 40px; }
 .team-name { font-weight: 700; color: var(--navy); font-size: 18px; }
 .team-role { color: var(--slate, #4a5875); font-size: 15px; }
+
+/* Language label on cards (e.g. "In English" on the Spanish site) */
+.tag-lang { color: var(--ink-soft); letter-spacing: 0.04em; }

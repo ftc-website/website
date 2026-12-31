@@ -5,8 +5,6 @@ import '@fontsource/archivo/600.css';
 import '@fontsource/archivo/700.css';
 import '@fontsource/archivo/800.css';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -23,10 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <a href="#main" className="sr-only">Skip to content</a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
         {/* Cloudflare Web Analytics: cookie-free visit counts. Active only when the token is set. */}
         {site.cfAnalyticsToken && (
           <script

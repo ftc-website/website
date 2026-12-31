@@ -2,11 +2,17 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { mainMenu } from '@/lib/site';
+import { usePathname } from 'next/navigation';
+import { basePath, getMenu, locales, lp, localeNames, plannedLocales, t, type Lang } from '@/lib/i18n';
 
 // Main navigation: each menu opens a panel on hover (desktop), on click/tap,
 // and with the keyboard (Enter/Space to open, Escape to close).
-export default function Header() {
+export default function Header({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const mainMenu = getMenu(lang);
+  const pathname = usePathname() || '/';
+  const raw = basePath(pathname).path;
+  const here = raw.startsWith('/_') || raw.startsWith('/404') ? '/' : raw;
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -31,7 +37,7 @@ export default function Header() {
   return (
     <header className="site-header" ref={headerRef} onMouseLeave={() => canHover() && setOpen(null)}>
       <div className="container header-bar">
-        <Link href="/" className="brand" aria-label="Financial Transparency Coalition, home">
+        <Link href={lp(lang, '/')} className="brand" aria-label={d.homeLabel}>
           <img src="/brand/ftc-logo-horizontal-color.svg" alt="Financial Transparency Coalition" width={150} height={52} />
         </Link>
 
@@ -42,13 +48,13 @@ export default function Header() {
           aria-controls="main-nav"
           onClick={() => setMobileOpen((v) => !v)}
         >
-          Menu
+          {d.menu}
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" strokeWidth="2" />
           </svg>
         </button>
 
-        <nav id="main-nav" aria-label="Main" className={`nav${mobileOpen ? ' open' : ''}`}>
+        <nav id="main-nav" aria-label={d.menu} className={`nav${mobileOpen ? ' open' : ''}`}>
           {mainMenu.map((m) => {
             const isOpen = open === m.id;
             return (
@@ -87,16 +93,23 @@ export default function Header() {
               </div>
             );
           })}
-          <Link href="/search/" aria-label="Search" style={{ padding: 12, display: 'flex' }}>
+          <Link href={lp(lang, '/search/')} aria-label={d.search} style={{ padding: 12, display: 'flex' }}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#263866" strokeWidth="1.8" />
               <path d="M13 13l5 5" stroke="#263866" strokeWidth="1.8" />
             </svg>
           </Link>
-          <div className="lang" aria-label="Language">
-            <span aria-current="true">EN</span>
-            <span title="Spanish version coming soon">ES</span>
-            <span title="French version coming soon">FR</span>
+          <div className="lang" role="group" aria-label={d.language}>
+            {locales.map((l) =>
+              l === lang ? (
+                <span key={l} aria-current="true" title={localeNames[l]}>{l.toUpperCase()}</span>
+              ) : (
+                <a key={l} href={lp(l, here)} hrefLang={l} lang={l} title={localeNames[l]}>{l.toUpperCase()}</a>
+              ),
+            )}
+            {plannedLocales.map((l) => (
+              <span key={l} title={`${localeNames[l]}: ${d.comingSoon}`} aria-disabled="true" style={{ opacity: 0.5 }}>{l.toUpperCase()}</span>
+            ))}
           </div>
         </nav>
       </div>
